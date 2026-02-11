@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Carrito</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        form { max-width: 520px; }
+        label { display: block; margin-top: 12px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .actions { margin-top: 16px; }
+    </style>
+</head>
+<body>
+<h1 th:text="${carrito.id != null} ? 'Editar carrito' : 'Nuevo carrito'"></h1>
+<form th:action="${carrito.id != null} ? @{/carritos/{id}(id=${carrito.id})} : @{/carritos}" th:object="${carrito}" method="post">
+    <label>Folio de venta
+        <input type="text" th:field="*{folioVenta}" />
+    </label>
+
+    <label>Total de compra
+        <input type="number" step="0.01" th:field="*{totalCompra}" />
+    </label>
+
+    <label>Estatus
+        <input type="text" th:field="*{estatus}" />
+    </label>
+
+    <label>Fecha
+        <input type="datetime-local" th:field="*{fecha}" />
+    </label>
+
+    <div class="actions">
+        <button type="submit">Guardar</button>
+        <a th:href="@{/carritos}">Cancelar</a>
+    </div>
+</form>
+</body>
+</html>

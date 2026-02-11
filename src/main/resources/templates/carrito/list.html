@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Carritos</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        table { width: 100%; border-collapse: collapse; }
+        th, td { border: 1px solid #ddd; padding: 8px; }
+        th { background: #f2f2f2; text-align: left; }
+        a, button { margin-right: 8px; }
+        .actions { display: flex; gap: 8px; }
+    </style>
+</head>
+<body>
+<h1>Carritos</h1>
+<p><a th:href="@{/carritos/nuevo}">Nuevo carrito</a></p>
+<table>
+    <thead>
+    <tr>
+        <th>ID</th>
+        <th>Folio</th>
+        <th>Total</th>
+        <th>Estatus</th>
+        <th>Fecha</th>
+        <th>Acciones</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="carrito : ${carritos}">
+        <td th:text="${carrito.id}"></td>
+        <td th:text="${carrito.folioVenta}"></td>
+        <td th:text="${carrito.totalCompra}"></td>
+        <td th:text="${carrito.estatus}"></td>
+        <td th:text="${carrito.fecha}"></td>
+        <td class="actions">
+            <a th:href="@{/carritos/editar/{id}(id=${carrito.id})}">Editar</a>
+            <form th:action="@{/carritos/{id}/eliminar(id=${carrito.id})}" method="post">
+                <button type="submit">Eliminar</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Categoria</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 24px; }
+        form { max-width: 520px; }
+        label { display: block; margin-top: 12px; }
+        input { width: 100%; padding: 8px; box-sizing: border-box; }
+        .actions { margin-top: 16px; }
+    </style>
+</head>
+<body>
+<h1 th:text="${categoria.id != null} ? 'Editar categoria' : 'Nueva categoria'"></h1>
+<form th:action="${categoria.id != null} ? @{/categorias/{id}(id=${categoria.id})} : @{/categorias}" th:object="${categoria}" method="post">
+    <label>Descripcion
+        <input type="text" th:field="*{descripcion}" />
+    </label>
+
+    <div class="actions">
+        <button type="submit">Guardar</button>
+        <a th:href="@{/categorias}">Cancelar</a>
+    </div>
+</form>
+</body>
+</html>
